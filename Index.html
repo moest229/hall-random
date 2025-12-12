@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PW: sek</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+    }
+
+    .page {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .page.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .box {
+      background-color: rgba(154, 188, 221, 0.6);
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+      width: 90%;
+      max-width: 320px;
+    }
+
+    input[type="password"], button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+      font-size: 1em;
+    }
+
+    button {
+      background-color: #234dda;
+      color: white;
+      cursor: pointer;
+    }
+
+    #galleryPage {
+      padding: 20px;
+      text-align: center;
+    }
+
+    #galleryPage h1 {
+      font-size: 2em;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px #000;
+      background: rgba(0,0,0,0.5);
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 8px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr); /* selalu 2 kolom */
+      gap: 15px;
+      justify-items: center;
+    }
+
+    .gallery img {
+      width: 100%;
+      max-width: 180px;
+      border-radius: 15px;
+      animation: shake 1.5s infinite;
+      box-shadow: 0 0 10px rgba(255,255,255,0.3);
+      transform: rotate(var(--rotate));
+    }
+
+    @keyframes shake {
+      0% { transform: rotate(var(--rotate)) translate(0px, 0px); }
+      25% { transform: rotate(var(--rotate)) translate(2px, -2px); }
+      50% { transform: rotate(var(--rotate)) translate(-2px, 2px); }
+      75% { transform: rotate(var(--rotate)) translate(2px, 2px); }
+      100% { transform: rotate(var(--rotate)) translate(0px, 0px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Page -->
+  <div class="page active" id="loginPage">
+    <div class="box">
+      <h2>P Login</h2>
+      <input type="password" id="passwordInput" placeholder="Lebokno password e" />
+      <button onclick="checkPassword()">Login</button>
+    </div>
+  </div>
+
+  <!-- Prepare Page -->
+  <div class="page" id="preparePage">
+    <div class="box">
+      <h2>Bersiaplah!</h2>
+      <button onclick="goToGallery()">Lanjut</button>
+    </div>
+  </div>
+
+  <!-- Gallery Page -->
+  <div class="page" id="galleryPage">
+    <h1>Iki rai mu to cok?</h1>
+    <div class="gallery" id="photoGallery"></div>
+  </div>
+
+  <script>
+    const correctPassword = "sek";
+    const photos = [
+      "https://www.upload.ee/image/18889093/IMG_20251205_231926_780.jpg",
+      "https://www.upload.ee/image/18889094/IMG_20251005_081222_126.jpg",
+      "https://www.upload.ee/image/18889098/IMG_20251005_123922_936.jpg",
+      "https://www.upload.ee/image/18889099/IMG_20250726_225325_588.jpg",
+      "https://www.upload.ee/image/18889100/1765551886505.jpg"
+    ];
+
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+    }
+
+    function checkPassword() {
+      const input = document.getElementById("passwordInput").value;
+      if (input === correctPassword) {
+        showPage("preparePage");
+      } else {
+        alert("Ngawor password e!");
+      }
+    }
+
+    function goToGallery() {
+      showPage("galleryPage");
+      showGallery();
+    }
+
+    function showGallery() {
+      const gallery = document.getElementById("photoGallery");
+      gallery.innerHTML = "";
+      photos.sort(() => Math.random() - 0.5);
+      photos.forEach(url => {
+        const img = document.createElement("img");
+        img.src = url;
+        img.style.setProperty('--rotate', `${Math.random() * 10 - 5}deg`);
+        gallery.appendChild(img);
+      });
+    }
+  </script>
+</body>
+</html>
